@@ -18,6 +18,8 @@ public class Expense {
     private Category category;
     private LocalDate date;
     private String description;
-
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private PaymentType paymentType;
     private Long userId;
 }

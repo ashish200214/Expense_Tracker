@@ -1,7 +1,9 @@
 package com.exptrack.controller;
 
 import com.exptrack.dto.CategoryDTO;
+import com.exptrack.dto.ExpenseDTO;
 import com.exptrack.service.CategoryService;
+import com.exptrack.service.ExpenseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,9 +16,17 @@ import java.util.List;
 public class CategoryController {
     @Autowired
     private CategoryService categoryService;
+
+    @Autowired
+    private ExpenseService expenseService;
     @PostMapping
     public ResponseEntity<CategoryDTO> saveCategory(@RequestBody CategoryDTO categoryDTO){
         return categoryService.saveCategory(categoryDTO);
+    }
+
+    @GetMapping("specific/{id}")
+    public ResponseEntity<List<ExpenseDTO>> getSpecificCategory(@PathVariable Long id){
+        return expenseService.getExpenseByCategory(id);
     }
 
     @GetMapping

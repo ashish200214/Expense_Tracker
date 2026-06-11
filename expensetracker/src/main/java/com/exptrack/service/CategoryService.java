@@ -22,7 +22,8 @@ public class CategoryService {
     @Autowired
     private CategoryMapper categoryMapper;
     public Category getCategoryById(Long categoryId){
-        return categoryRepository.findById(categoryId).orElseThrow(()->new RuntimeException("Category ID doesn't exist"));
+        return categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new RuntimeException("Category ID doesn't exist"));
     }
 
     public ResponseEntity<CategoryDTO> saveCategory(CategoryDTO categoryDTO){

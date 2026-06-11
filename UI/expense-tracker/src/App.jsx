@@ -1,3 +1,6 @@
+import AddCategory from "./components/AddCategory"
+import AddExpense from "./components/AddExpense"
+import Category from "./components/Category"
 import Expense from "./components/Expense"
 import HomePage from "./components/HomePage"
 import Login from "./components/Login"
@@ -25,10 +28,41 @@ function App() {
             </ProtectedHomeRoute>            
           }
         />
+        <Route path="/profile" element={
+          <ProtectedHomeRoute>
+            <Profile
+          </ProtectedHomeRoute>
+        }></Route>
         <Route
           path="/expense"
           element={
-              < Expense/>
+            <ProtectedHomeRoute>
+              <Expense />
+            </ProtectedHomeRoute>
+          }
+        />
+
+        <Route path="/category/add" element={
+          <ProtectedHomeRoute >
+            <AddCategory />
+          </ProtectedHomeRoute>
+        }>
+
+        </Route>
+
+        <Route path="/category" element={
+          <ProtectedHomeRoute>
+            <Category />
+          </ProtectedHomeRoute>
+        }>
+
+        </Route>
+        <Route
+          path="/expense/add"
+          element={
+            <ProtectedHomeRoute>
+              <AddExpense />
+            </ProtectedHomeRoute>
           }
         />
         

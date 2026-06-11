@@ -1,9 +1,14 @@
 package com.exptrack.controller;
 
 import com.exptrack.dto.ExpenseDTO;
+import com.exptrack.entity.Expense;
+import com.exptrack.entity.User;
+import com.exptrack.mapper.ExpenseMapper;
+import com.exptrack.repository.UserRepo;
 import com.exptrack.service.ExpenseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,12 +20,23 @@ import java.util.List;
 public class ExpenseController {
     @Autowired
     private ExpenseService expenseService;
+    @Autowired
+    private UserRepo userRepository;
+    @Autowired
+    private ExpenseMapper expenseMapper;
     @PostMapping
-    public ResponseEntity<ExpenseDTO> saveExpense(@RequestBody ExpenseDTO expenseDTO){
+    public ResponseEntity<ExpenseDTO> saveExpense(@RequestBody ExpenseDTO expenseDTO, Authentication authentication){
+        String email = authentication.getName();
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        expenseDTO.setUserId(user.getId());
+        System.out.println(expenseDTO);
         return expenseService.saveExpense(expenseDTO);
+
     }
 
-    @GetMapping("api/expense/all/")
+    @GetMapping("all/")
     public ResponseEntity<List<ExpenseDTO>> getAllExpenseDto(){
         return expenseService.getAllExpenses();
     }

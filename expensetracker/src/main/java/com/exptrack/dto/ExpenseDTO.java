@@ -1,6 +1,7 @@
 package com.exptrack.dto;
 
 import com.exptrack.entity.Category;
+import com.exptrack.entity.PaymentType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import lombok.Data;
@@ -15,5 +16,6 @@ public class ExpenseDTO {
     private LocalDate date;
     private String description;
     private Long userId;
+    private PaymentType paymentType;
 }
 

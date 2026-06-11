@@ -19,6 +19,8 @@ public class ExpenseMapper {
         dto.setDate(expense.getDate());
         dto.setTitle(expense.getTitle());
         dto.setCategoryId(expense.getCategory().getId());
+        dto.setUserId(expense.getUserId());
+        dto.setPaymentType(expense.getPaymentType());
         return dto;
     }
     public Expense toEntity(ExpenseDTO expenseDTO){
@@ -30,6 +32,8 @@ public class ExpenseMapper {
         expense.setDescription(expenseDTO.getDescription());
         expense.setAmount(expenseDTO.getAmount());
         expense.setTitle(expenseDTO.getTitle());
+        expense.setUserId(expenseDTO.getUserId());
+        expense.setPaymentType(expenseDTO.getPaymentType());
         return expense;
     }
 
