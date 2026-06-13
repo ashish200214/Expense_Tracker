@@ -11,7 +11,6 @@ export default function Profile() {
 
   const [image, setImage] = useState(null);
   const [edit, setEdit] = useState(false);
-  const [photoUrl, setPhotoUrl] = useState(null);
 
   function getAuthConfig() {
     const token = localStorage.getItem("token");
@@ -26,45 +25,17 @@ export default function Profile() {
     try {
       const response = await axios.get("/api/user/", getAuthConfig());
       setUser(response.data);
-      return response.data;
     } catch (error) {
       console.log(error);
     }
   }
 
-  async function loadProfilePhoto(filename) {
-    if (!filename) {
-      setPhotoUrl(null);
-      return;
-    }
-    try {
-      const response = await axios.get(
-        `/api/user/profileImg/${encodeURIComponent(filename)}`,
-        {
-          ...getAuthConfig(),
-          responseType: "blob",
-        }
-      );
-      const blobUrl = URL.createObjectURL(response.data);
-      setPhotoUrl(blobUrl);
-    } catch (error) {
-      console.log("Failed to load profile image", error);
-      setPhotoUrl(null);
-    }
-  }
-
   useEffect(() => {
-    async function init() {
-      const userData = await loadUser();
-      if (userData?.profilePhoto) {
-        await loadProfilePhoto(userData.profilePhoto);
-      }
-    }
-    init();
+    loadUser();
   }, []);
 
-  const displayPhoto = photoUrl
-    ? photoUrl
+  const displayPhoto = user.profilePhoto
+    ? `/api/user/profileImg/${encodeURIComponent(user.profilePhoto)}`
     : `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || "U")}&size=150`;
 
   return (
@@ -133,10 +104,7 @@ export default function Profile() {
                     try {
                       await axios.post("/api/user/uploadProfile/", formData, getAuthConfig());
                       alert("Profile Photo Uploaded Successfully");
-                      const userData = await loadUser();
-                      if (userData?.profilePhoto) {
-                        await loadProfilePhoto(userData.profilePhoto);
-                      }
+                      await loadUser();
                     } catch (error) {
                       console.log(error);
                       alert("Failed to upload image");
