@@ -59,11 +59,4 @@ public class UserController {
         return ResponseEntity.ok("Image Uploaded Successfully");
     }
 
-    @GetMapping("profileImg")
-    public ResponseEntity<String> getFileName(Authentication auth) {
-        String email = auth.getName();
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-        return ResponseEntity.ok(user.getProfilePhoto());
-    }
 }
