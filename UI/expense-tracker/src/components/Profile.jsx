@@ -11,6 +11,7 @@ export default function Profile() {
 
   const [image, setImage] = useState(null);
   const [edit, setEdit] = useState(false);
+  const [photoUrl, setPhotoUrl] = useState(null);
 
   function getAuthConfig() {
     const token = localStorage.getItem("token");
@@ -25,17 +26,45 @@ export default function Profile() {
     try {
       const response = await axios.get("/api/user/", getAuthConfig());
       setUser(response.data);
+      return response.data;
     } catch (error) {
       console.log(error);
     }
   }
 
+  async function loadProfilePhoto(filename) {
+    if (!filename) {
+      setPhotoUrl(null);
+      return;
+    }
+    try {
+      const response = await axios.get(
+        `/api/user/profileImg/${encodeURIComponent(filename)}`,
+        {
+          ...getAuthConfig(),
+          responseType: "blob",
+        }
+      );
+      const blobUrl = URL.createObjectURL(response.data);
+      setPhotoUrl(blobUrl);
+    } catch (error) {
+      console.log("Failed to load profile image", error);
+      setPhotoUrl(null);
+    }
+  }
+
   useEffect(() => {
-    loadUser();
+    async function init() {
+      const userData = await loadUser();
+      if (userData?.profilePhoto) {
+        await loadProfilePhoto(userData.profilePhoto);
+      }
+    }
+    init();
   }, []);
 
-  const photoUrl = user.profilePhoto
-    ? `/api/user/profileImg/${encodeURIComponent(user.profilePhoto)}`
+  const displayPhoto = photoUrl
+    ? photoUrl
     : `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || "U")}&size=150`;
 
   return (
@@ -46,7 +75,7 @@ export default function Profile() {
             <div className="card-body p-4">
               <div className="text-center mb-4">
                 <img
-                  src={photoUrl}
+                  src={displayPhoto}
                   alt="Profile"
                   className="rounded-circle shadow"
                   width={150}
@@ -104,7 +133,10 @@ export default function Profile() {
                     try {
                       await axios.post("/api/user/uploadProfile/", formData, getAuthConfig());
                       alert("Profile Photo Uploaded Successfully");
-                      await loadUser();
+                      const userData = await loadUser();
+                      if (userData?.profilePhoto) {
+                        await loadProfilePhoto(userData.profilePhoto);
+                      }
                     } catch (error) {
                       console.log(error);
                       alert("Failed to upload image");

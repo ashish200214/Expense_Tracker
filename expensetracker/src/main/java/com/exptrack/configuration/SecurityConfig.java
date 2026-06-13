@@ -34,8 +34,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/api/auth/register",
-                                "/api/auth/login",
-                                "/api/user/profileImg/**"
+                                "/api/auth/login"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
