@@ -4,6 +4,7 @@ import Category from "./components/Category"
 import Expense from "./components/Expense"
 import HomePage from "./components/HomePage"
 import Login from "./components/Login"
+import Profile from "./components/Profile"
 import ProtectedHomeRoute from "./components/ProtectedHomePage"
 import Register from "./components/Register"
 
@@ -30,7 +31,7 @@ function App() {
         />
         <Route path="/profile" element={
           <ProtectedHomeRoute>
-            <Profile
+            <Profile />
           </ProtectedHomeRoute>
         }></Route>
         <Route

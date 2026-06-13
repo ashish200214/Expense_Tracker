@@ -4,12 +4,15 @@ import com.exptrack.dto.UserDTO;
 import com.exptrack.entity.User;
 import com.exptrack.mapper.UserMapper;
 import com.exptrack.repository.UserRepo;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/user/")
@@ -18,6 +21,9 @@ public class UserController {
     private UserRepo userRepository;
     @Autowired
     private UserMapper userMapper;
+    private static final String UPLOAD_DIR =
+            "D:/practice-full-stack-project/profile";
+
     @GetMapping
     public ResponseEntity<UserDTO> loadUser(Authentication authentication){
         String email = authentication.getName();
@@ -25,5 +31,32 @@ public class UserController {
                 .orElseThrow(() -> new RuntimeException("User not found"));
         return ResponseEntity.ok(userMapper.toDTO(user));
         
+    }
+
+    @PutMapping
+    public ResponseEntity<String> updateUser(@RequestBody UserDTO userDTO,Authentication authentication)
+    {
+     String email = authentication.getName();
+     User user = userRepository.findByEmail(email).orElseThrow(()-> new RuntimeException("User not found"));
+     user.setMobileNo(userDTO.getMobileNo());
+     user.setName(userDTO.getName());
+     userRepository.save(user);
+     return ResponseEntity.ok("User Email Updated");
+
+    }
+@PostMapping("uploadProfile/")
+    public ResponseEntity<String> uploadProfilePhoto(@RequestParam("image")MultipartFile image,Authentication authentication) throws IOException {
+        File directory = new File(UPLOAD_DIR);
+        if(!directory.exists()){
+            directory.mkdirs();
+        }
+        String email = authentication.getName();
+        User user=userRepository.findByEmail(email).orElseThrow(()->new RuntimeException("User not found"));
+        user.setProfilePhoto(image.getOriginalFilename());
+        userRepository.save(user);
+        String fileName = image.getOriginalFilename();
+        File destination = new File(UPLOAD_DIR+fileName);
+        image.transferTo(destination);
+        return ResponseEntity.ok("Image Uploaded Successfully");
     }
 }

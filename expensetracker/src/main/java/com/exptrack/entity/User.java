@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Collection;
 import java.util.List;
@@ -20,6 +21,7 @@ public class User implements UserDetails {
     private String email;
     private String password;
     private String role;
+    private String profilePhoto;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

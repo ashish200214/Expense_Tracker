@@ -92,6 +92,7 @@ import { useNavigate } from "react-router-dom";
 import SideNavBar from "./SideNavBar";
 import "./expense.css";
 import AddCategory from "./AddCategory";
+import Header from "./Header";
 
 const API_URL = "http://localhost:8080/api";
 export default function Category() {
