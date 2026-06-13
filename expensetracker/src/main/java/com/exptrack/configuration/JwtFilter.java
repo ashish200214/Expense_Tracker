@@ -23,7 +23,7 @@ public class JwtFilter extends OncePerRequestFilter {
     private JwtUtil jwtUtil;
 
     private static final List<String> PUBLIC_URLS = List.of(
-            "/api/auth/login","/api/auth/register"
+            "/api/auth/login", "/api/auth/register", "/api/user/profileImg/"
     );
 
     @Override
@@ -43,7 +43,6 @@ public class JwtFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
             return;
         }
-
 
         if (header == null || !header.startsWith("Bearer ")) {
             SecurityContextHolder.clearContext();
