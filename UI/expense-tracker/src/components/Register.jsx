@@ -18,7 +18,7 @@ function Register() {
             "mobileNo" : mobileNo,
         }
         console.log(data)
-            await axios.post("http://localhost:8080/api/auth/register", data)
+            await axios.post("/api/auth/register", data)
                 .then(() => {
                     alert("User registered successfully");
                     navigate("/login");

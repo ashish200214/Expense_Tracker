@@ -94,7 +94,7 @@ import "./expense.css";
 import AddCategory from "./AddCategory";
 import Header from "./Header";
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "/api";
 export default function Category() {
   const navigate = useNavigate();
   const [category, setCategory] = useState([]);

@@ -86,7 +86,7 @@ export default function AddCategory() {
                 }
 
                 try {
-                    const response=axios.post("http://localhost:8080/api/category/",category,{
+                    const response=axios.post("/api/category/",category,{
                         headers: {
                         Authorization: `Bearer ${token}`
                     },

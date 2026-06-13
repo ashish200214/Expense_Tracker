@@ -16,7 +16,7 @@ export default function Header(){
     useEffect(()=>{
         async function loadUser(){
             
-        const response=await axios.get("http://localhost:8080/api/user/",
+        const response=await axios.get("/api/user/",
             getAuthConfig()
         )
         console.log(response)

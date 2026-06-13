@@ -17,7 +17,7 @@ export default function AddExpense() {
     async function loadTheCategories(){
         const token = localStorage.getItem("token")
         try {
-            const response = await axios.get("http://localhost:8080/api/category/",{
+            const response = await axios.get("/api/category/",{
              headers: {
               Authorization: `Bearer ${token}`,
         },
@@ -190,7 +190,7 @@ export default function AddExpense() {
                 }
 
                 try {
-                    const response=axios.post("http://localhost:8080/api/expense/",expense,{
+                    const response=axios.post("/api/expense/",expense,{
                         headers: {
                         Authorization: `Bearer ${token}`
                     },

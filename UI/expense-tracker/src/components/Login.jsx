@@ -17,7 +17,7 @@ import { useNavigate } from "react-router-dom";
     localStorage.clear();
     try{
         const response=await axios
-      .post("http://localhost:8080/api/auth/login", data)
+      .post("/api/auth/login", data)
       const token = response.data
     if (!token) {
           alert("Login failed: token not received");

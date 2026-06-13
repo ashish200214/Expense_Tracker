@@ -25,7 +25,7 @@ export default function Profile() {
     async function loadUser() {
       try {
         const response = await axios.get(
-          "http://localhost:8080/api/user/",
+          "/api/user/",
           getAuthConfig()
         );
 
@@ -106,7 +106,7 @@ export default function Profile() {
                   const formData = new FormData();
                   formData.append("image",image);
                   try {
-                    await axios.post("http://localhost:8080/api/user/uploadProfile/",formData,getAuthConfig())
+                    await axios.post("/api/user/uploadProfile/",formData,getAuthConfig())
                     alert("Profile Photo Uploaded Successfully");
                   } catch (error) {
                     console.log(error)
@@ -129,7 +129,7 @@ export default function Profile() {
                       onClick={async () => {
                         try {
                           await axios.put(
-                            "http://localhost:8080/api/user/",
+                            "/api/user/",
                             user,
                             getAuthConfig()
                           );

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import SideNavBar from "./SideNavBar";
 import "./expense.css";
 import Header from "./Header";
-const API_URL = "http://localhost:8080/api";
+const API_URL = "/api";
 
 export default function Expense() {
   const navigate = useNavigate();
