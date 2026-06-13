@@ -21,19 +21,22 @@ export default function Profile() {
     };
   }
 
-  useEffect(() => {
-    async function loadUser() {
-      try {
-        const response = await axios.get("/api/user/", getAuthConfig());
-        setUser(response.data);
-      } catch (error) {
-        console.log(error);
-      }
+  async function loadUser() {
+    try {
+      const response = await axios.get("/api/user/", getAuthConfig());
+      setUser(response.data);
+    } catch (error) {
+      console.log(error);
     }
+  }
+
+  useEffect(() => {
     loadUser();
   }, []);
 
-  const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || "U")}&size=150`;
+  const photoUrl = user.profilePhoto
+    ? `/api/user/profileImg/${encodeURIComponent(user.profilePhoto)}`
+    : `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || "U")}&size=150`;
 
   return (
     <div className="container mt-5">
@@ -43,9 +46,12 @@ export default function Profile() {
             <div className="card-body p-4">
               <div className="text-center mb-4">
                 <img
-                  src={avatarUrl}
+                  src={photoUrl}
                   alt="Profile"
                   className="rounded-circle shadow"
+                  width={150}
+                  height={150}
+                  style={{ objectFit: "cover" }}
                 />
                 <h3 className="mt-3">Profile</h3>
               </div>
@@ -86,6 +92,7 @@ export default function Profile() {
                 <label className="form-label fw-bold">Upload Profile Photo</label>
                 <input
                   type="file"
+                  accept="image/*"
                   className="form-control"
                   onChange={(e) => setImage(e.target.files[0])}
                 />
@@ -97,8 +104,10 @@ export default function Profile() {
                     try {
                       await axios.post("/api/user/uploadProfile/", formData, getAuthConfig());
                       alert("Profile Photo Uploaded Successfully");
+                      await loadUser();
                     } catch (error) {
                       console.log(error);
+                      alert("Failed to upload image");
                     }
                   }}
                   className="btn btn-primary mt-2"
