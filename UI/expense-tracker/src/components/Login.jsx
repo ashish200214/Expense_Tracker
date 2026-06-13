@@ -82,6 +82,9 @@ import { useNavigate } from "react-router-dom";
           <button onClick={submit} className="btn btn-success w-100 py-2 fw-semibold">
             Login
           </button>
+<a onClick={()=>{
+  navigate("/register")
+}}>Register Here</a>
 
         <hr className="my-4" />
 
