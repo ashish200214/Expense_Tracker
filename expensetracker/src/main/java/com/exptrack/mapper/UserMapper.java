@@ -6,11 +6,12 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class UserMapper {
-    public UserDTO toDTO(User user){
+    public UserDTO toDTO(User user) {
         UserDTO userDTO = new UserDTO();
         userDTO.setEmail(user.getEmail());
         userDTO.setMobileNo(user.getMobileNo());
         userDTO.setName(user.getName());
+        userDTO.setProfilePhoto(user.getProfilePhoto());
         return userDTO;
     }
 }
